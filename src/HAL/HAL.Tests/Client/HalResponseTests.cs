@@ -39,17 +39,24 @@ public class HalResponseTests
         // Arrange
         var resource = new Resource();
 
-        // Act & Assert
-        Assert.ThrowsExactly<InvalidOperationException>(() =>
-            new HalResponse<Resource>(resource, HttpStatusCode.NotFound));
+        // Act
+        Action act = () => new HalResponse<Resource>(resource, HttpStatusCode.NotFound);
+
+        // Assert
+        Assert.ThrowsExactly<InvalidOperationException>(act);
     }
 
     [TestMethod]
     public void Constructor_with_null_resource_throws()
     {
-        // Act & Assert
-        Assert.ThrowsExactly<ArgumentNullException>(() =>
-            new HalResponse<Resource>((Resource)null!, HttpStatusCode.OK));
+        // Arrange
+        Resource resource = null!;
+
+        // Act
+        Action act = () => new HalResponse<Resource>(resource, HttpStatusCode.OK);
+
+        // Assert
+        Assert.ThrowsExactly<ArgumentNullException>(act);
     }
 
     // -------------------------------------------------------------------------
@@ -78,17 +85,24 @@ public class HalResponseTests
         // Arrange
         var problemDetails = new ProblemDetails { Title = "Oops", Status = 200 };
 
-        // Act & Assert
-        Assert.ThrowsExactly<InvalidOperationException>(() =>
-            new HalResponse<Resource>(problemDetails, HttpStatusCode.OK));
+        // Act
+        Action act = () => new HalResponse<Resource>(problemDetails, HttpStatusCode.OK);
+
+        // Assert
+        Assert.ThrowsExactly<InvalidOperationException>(act);
     }
 
     [TestMethod]
     public void Constructor_with_null_problem_details_throws()
     {
-        // Act & Assert
-        Assert.ThrowsExactly<ArgumentNullException>(() =>
-            new HalResponse<Resource>((ProblemDetails)null!, HttpStatusCode.BadRequest));
+        // Arrange
+        ProblemDetails problemDetails = null!;
+
+        // Act
+        Action act = () => new HalResponse<Resource>(problemDetails, HttpStatusCode.BadRequest);
+
+        // Assert
+        Assert.ThrowsExactly<ArgumentNullException>(act);
     }
 
     // -------------------------------------------------------------------------
@@ -104,8 +118,11 @@ public class HalResponseTests
         // Arrange
         var response = new HalResponse<Resource>(new Resource(), statusCode);
 
+        // Act
+        var succeeded = response.Succeeded;
+
         // Assert
-        Assert.IsTrue(response.Succeeded);
+        Assert.IsTrue(succeeded);
     }
 
     [TestMethod]
@@ -117,8 +134,11 @@ public class HalResponseTests
         // Arrange
         var response = new HalResponse<Resource>(new ProblemDetails(), statusCode);
 
+        // Act
+        var succeeded = response.Succeeded;
+
         // Assert
-        Assert.IsFalse(response.Succeeded);
+        Assert.IsFalse(succeeded);
     }
 
     // -------------------------------------------------------------------------
@@ -131,8 +151,11 @@ public class HalResponseTests
         // Arrange
         var response = new HalResponse<Resource>(new Resource(), HttpStatusCode.OK);
 
-        // Act & Assert — no exception expected
+        // Act
         response.EnsureSuccessStatusCode();
+
+        // Assert
+        Assert.IsTrue(response.Succeeded);
     }
 
     [TestMethod]
@@ -141,8 +164,11 @@ public class HalResponseTests
         // Arrange
         var response = new HalResponse<Resource>(new ProblemDetails { Title = "Error" }, HttpStatusCode.BadRequest);
 
-        // Act & Assert
-        Assert.ThrowsExactly<HttpRequestException>(() => response.EnsureSuccessStatusCode());
+        // Act
+        Action act = () => response.EnsureSuccessStatusCode();
+
+        // Assert
+        Assert.ThrowsExactly<HttpRequestException>(act);
     }
 
     // -------------------------------------------------------------------------

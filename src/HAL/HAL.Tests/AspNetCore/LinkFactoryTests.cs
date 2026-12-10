@@ -256,8 +256,11 @@ public class LinkFactoryTests
         // Arrange
         var sut = CreateSut();
 
-        // Act & Assert
-        Assert.ThrowsExactly<ArgumentNullException>(() => sut.AddSelfLinkTo<HAL.Common.Resource>(null!));
+        // Act
+        Action act = () => sut.AddSelfLinkTo<HAL.Common.Resource>(null!);
+
+        // Assert
+        Assert.ThrowsExactly<ArgumentNullException>(act);
     }
 
     [TestMethod]
@@ -267,9 +270,11 @@ public class LinkFactoryTests
         var sut = CreateSut();
         var resource = new HAL.Common.Resource();
 
-        // Act & Assert
-        Assert.ThrowsExactly<ArgumentException>(() =>
-            sut.AddFormLinkForExistingLinkTo(resource, "nonexistent"));
+        // Act
+        Action act = () => sut.AddFormLinkForExistingLinkTo(resource, "nonexistent");
+
+        // Assert
+        Assert.ThrowsExactly<ArgumentException>(act);
     }
 
     [TestMethod]
@@ -278,8 +283,10 @@ public class LinkFactoryTests
         // Arrange
         var sut = CreateSut();
 
-        // Act & Assert
-        Assert.ThrowsExactly<ArgumentNullException>(() =>
-            sut.AddFormLinkForExistingLinkTo<HAL.Common.Resource>(null!, "self"));
+        // Act
+        Action act = () => sut.AddFormLinkForExistingLinkTo<HAL.Common.Resource>(null!, "self");
+
+        // Assert
+        Assert.ThrowsExactly<ArgumentNullException>(act);
     }
 }

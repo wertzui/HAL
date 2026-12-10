@@ -36,7 +36,7 @@ public class DefaultPropertyValueGeneration : IPropertyValueGenerationCustomizat
         {
             if (halFormsProperty.Value is not null)
             {
-                if (halFormsProperty.Value is IEnumerable enumerable)
+                if (halFormsProperty.Value is not string and IEnumerable enumerable)
                 {
                     // is enumerable
                     halFormsProperty.Options = halFormsProperty.Options with { SelectedValues = new HashSet<object?>(enumerable.Cast<object>()) };

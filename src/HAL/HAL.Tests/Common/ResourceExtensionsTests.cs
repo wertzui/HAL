@@ -82,8 +82,11 @@ public class ResourceExtensionsTests
         var resource = new Resource();
         var link = new Link("http://example.org"); // Name is null
 
-        // Act & Assert
-        Assert.ThrowsExactly<ArgumentException>(() => resource.AddLink(link));
+        // Act
+        Action act = () => resource.AddLink(link);
+
+        // Assert
+        Assert.ThrowsExactly<ArgumentException>(act);
     }
 
     // -------------------------------------------------------------------------
@@ -181,8 +184,11 @@ public class ResourceExtensionsTests
         // Arrange
         var resource = new Resource();
 
-        // Act & Assert
-        Assert.ThrowsExactly<ArgumentException>(() => resource.GetSelfLink());
+        // Act
+        Action act = () => resource.GetSelfLink();
+
+        // Assert
+        Assert.ThrowsExactly<ArgumentException>(act);
     }
 
     // -------------------------------------------------------------------------
@@ -212,9 +218,11 @@ public class ResourceExtensionsTests
         // Arrange
         var resource = new Resource();
 
-        // Act & Assert
-        Assert.ThrowsExactly<ArgumentException>(() =>
-            resource.AddCurieLink("acme", "http://docs.example.org/no-placeholder"));
+        // Act
+        Action act = () => resource.AddCurieLink("acme", "http://docs.example.org/no-placeholder");
+
+        // Assert
+        Assert.ThrowsExactly<ArgumentException>(act);
     }
 
     // -------------------------------------------------------------------------

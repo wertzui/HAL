@@ -306,8 +306,10 @@ public class ResourceSerializationTests
         var resourceJson = JsonSerializer.Serialize(expectedResource, Constants.DefaultSerializerOptions);
 
         // Act
+        System.Action act = () => JsonSerializer.Deserialize<Resource<StateWithPrivateConstructor>>(resourceJson, Constants.DefaultSerializerOptions);
+
         // Assert
-        Assert.ThrowsExactly<JsonException>(() => JsonSerializer.Deserialize<Resource<StateWithPrivateConstructor>>(resourceJson, Constants.DefaultSerializerOptions));
+        Assert.ThrowsExactly<JsonException>(act);
     }
 
     private record TestState<T>

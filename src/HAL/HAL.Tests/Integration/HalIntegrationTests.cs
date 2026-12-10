@@ -52,9 +52,9 @@ public class HalIntegrationTests
         await using var app = BuildApp();
         await app.StartAsync(TestContext.CancellationToken);
         var httpClient = app.GetTestClient();
+        httpClient.DefaultRequestHeaders.Accept.ParseAdd("application/hal+json");
 
         // Act
-        httpClient.DefaultRequestHeaders.Accept.ParseAdd("application/hal+json");
         var response = await httpClient.GetAsync("/api/items", TestContext.CancellationToken);
 
         // Assert

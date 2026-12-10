@@ -150,9 +150,11 @@ public class ResourceFactoryTests
         // Arrange
         var sut = new ResourceFactory(new StubLinkFactory());
 
-        // Act & Assert
-        Assert.ThrowsExactly<ArgumentNullException>(() =>
-            sut.CreateForListEndpoint<TestModel, string, int>(null!, _ => "items", m => m.Id));
+        // Act
+        Action act = () => sut.CreateForListEndpoint<TestModel, string, int>(null!, _ => "items", m => m.Id);
+
+        // Assert
+        Assert.ThrowsExactly<ArgumentNullException>(act);
     }
 
     [TestMethod]
@@ -161,9 +163,11 @@ public class ResourceFactoryTests
         // Arrange
         var sut = new ResourceFactory(new StubLinkFactory());
 
-        // Act & Assert
-        Assert.ThrowsExactly<ArgumentNullException>(() =>
-            sut.CreateForListEndpoint<TestModel, string, int>([], null!, m => m.Id));
+        // Act
+        Action act = () => sut.CreateForListEndpoint<TestModel, string, int>([], null!, m => m.Id);
+
+        // Assert
+        Assert.ThrowsExactly<ArgumentNullException>(act);
     }
 
     [TestMethod]
@@ -172,9 +176,11 @@ public class ResourceFactoryTests
         // Arrange
         var sut = new ResourceFactory(new StubLinkFactory());
 
-        // Act & Assert
-        Assert.ThrowsExactly<ArgumentNullException>(() =>
-            sut.CreateForListEndpoint<TestModel, string, int>([], _ => "items", null!));
+        // Act
+        Action act = () => sut.CreateForListEndpoint<TestModel, string, int>([], _ => "items", null!);
+
+        // Assert
+        Assert.ThrowsExactly<ArgumentNullException>(act);
     }
 
     // -------------------------------------------------------------------------
