@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HAL – HAL and HAL-Forms for ASP.NET Core, .NET and Angular</title>
+  <meta name="description" content="HAL and HAL-Forms libraries for ASP.NET Core with a typed .NET client and an Angular client. NuGet packages HAL.Common, HAL.AspNetCore, HAL.AspNetCore.OData and HAL.Client.Net; npm package @wertzui/ngx-hal-client. Base library of RESTworld.">
+  <meta name="theme-color" content="#060912">
+  <link rel="canonical" href="https://wertzui.github.io/HAL/">
+  <meta property="og:title" content="HAL – HAL and HAL-Forms for ASP.NET Core, .NET and Angular">
+  <meta property="og:description" content="Server library, .NET client and Angular client for HAL and HAL-Forms. Base library of RESTworld.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wertzui.github.io/HAL/">
+  <meta property="og:image" content="https://wertzui.github.io/HAL/assets/og-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/HAL.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/HAL.svg" alt="HAL logo"><span>H<b>A</b>L</span></a>
+    <div class="nav-links">
+      <a href="#what">Concepts</a>
+      <a href="#explorer">Explorer</a>
+      <a href="#server">Server</a>
+      <a href="#forms">Forms</a>
+      <a href="#dotnet">.NET</a>
+      <a href="#angular">Angular</a>
+      <a href="#docs">Docs</a>
+      <a class="btn small" href="https://github.com/wertzui/HAL">Source</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><i></i> HAL · HAL-Forms · <span class="net">ASP.NET Core · .NET</span> · <span class="ng">Angular</span></div>
+      <h1><span class="in">HAL and HAL-Forms</span><span class="out grad-text">for ASP.NET Core, .NET and Angular</span></h1>
+      <p class="lead">
+        Libraries for the Hypertext Application Language (HAL) and HAL-Forms. <b>HAL.AspNetCore</b> creates resources with links,
+        embedded resources and form templates in ASP.NET Core. <b>HAL.Client.Net</b> and <b>@wertzui/ngx-hal-client</b> read them
+        in .NET and Angular applications and follow links starting from one entry point.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#start">Quick start</a>
+        <a class="btn" href="https://github.com/wertzui/HAL/tree/main/documentation">Documentation</a>
+        <a class="btn" href="https://github.com/wertzui/HAL">Source</a>
+      </div>
+      <div class="install">
+        <span class="prompt">$</span>
+        <code id="install-cmd">dotnet add package HAL.AspNetCore</code>
+        <button class="copy" data-copy="#install-cmd">COPY</button>
+      </div>
+      <div class="badges">
+        <a href="https://www.nuget.org/packages/HAL.AspNetCore/"><img alt="NuGet version of HAL.AspNetCore" src="https://img.shields.io/nuget/v/HAL.AspNetCore?logo=dotnet&label=HAL.AspNetCore&color=ffb84d"></a>
+        <a href="https://www.nuget.org/packages/HAL.Client.Net/"><img alt="NuGet version of HAL.Client.Net" src="https://img.shields.io/nuget/v/HAL.Client.Net?logo=dotnet&label=HAL.Client.Net&color=22c1e8"></a>
+        <a href="https://www.nuget.org/packages/HAL.AspNetCore/"><img alt="NuGet downloads of HAL.AspNetCore" src="https://img.shields.io/nuget/dt/HAL.AspNetCore?label=downloads&color=9a7dff"></a>
+        <a href="https://www.npmjs.com/package/@wertzui/ngx-hal-client"><img alt="npm version of ngx-hal-client" src="https://img.shields.io/npm/v/%40wertzui%2Fngx-hal-client?logo=angular&label=ngx-hal-client&color=ff4d6d"></a>
+        <a href="https://github.com/wertzui/HAL/blob/main/LICENSE"><img alt="License: Unlicense" src="https://img.shields.io/badge/license-Unlicense-8fe04b"></a>
+      </div>
+    </div>
+
+    <div class="graph-stage" aria-hidden="true">
+      <svg viewBox="0 0 520 470" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="#22c1e8"/>
+          </marker>
+        </defs>
+        <g>
+          <path class="g-edge" marker-end="url(#arr)" d="M230 79C200 125 120 115 120 157"/>
+          <path class="g-edge" marker-end="url(#arr)" d="M290 79C320 125 400 115 400 157"/>
+          <path class="g-edge" marker-end="url(#arr)" d="M120 203V287"/>
+          <path class="g-edge" marker-end="url(#arr)" d="M400 203V287"/>
+          <path class="g-edge" marker-end="url(#arr)" d="M188 310H332"/>
+          <path class="g-edge" marker-end="url(#arr)" d="M120 333V407"/>
+        </g>
+        <g class="g-label" transform="translate(166 108)"><rect x="-40" y="-9" width="80" height="18" rx="9"/><text y="4">shop:Books</text></g>
+        <g class="g-label" transform="translate(354 108)"><rect x="-44" y="-9" width="88" height="18" rx="9"/><text y="4">shop:Authors</text></g>
+        <g class="g-label" transform="translate(120 245)"><rect x="-23" y="-9" width="46" height="18" rx="9"/><text y="4">item</text></g>
+        <g class="g-label" transform="translate(400 245)"><rect x="-23" y="-9" width="46" height="18" rx="9"/><text y="4">item</text></g>
+        <g class="g-label" transform="translate(260 310)"><rect x="-27" y="-9" width="54" height="18" rx="9"/><text y="4">author</text></g>
+        <g class="g-label" transform="translate(120 370)"><rect x="-21" y="-9" width="42" height="18" rx="9"/><text y="4">form</text></g>
+
+        <g class="g-node home" transform="translate(260 56)"><rect x="-70" y="-23" width="140" height="46" rx="10"/><image href="assets/HAL-transparent.svg" x="-62" y="-16" width="32" height="32"/><text x="-22" y="-2">GET /</text><text class="sub" x="-22" y="13">entry point</text></g>
+        <g class="g-node" transform="translate(120 180)"><rect x="-68" y="-23" width="136" height="46" rx="10"/><text x="-56" y="-2">/Books</text><text class="sub" x="-56" y="13">paged list</text></g>
+        <g class="g-node" transform="translate(400 180)"><rect x="-68" y="-23" width="136" height="46" rx="10"/><text x="-56" y="-2">/Authors</text><text class="sub" x="-56" y="13">list</text></g>
+        <g class="g-node" transform="translate(120 310)"><rect x="-68" y="-23" width="136" height="46" rx="10"/><text x="-56" y="-2">/Books/2</text><text class="sub" x="-56" y="13">state + links</text></g>
+        <g class="g-node" transform="translate(400 310)"><rect x="-68" y="-23" width="136" height="46" rx="10"/><text x="-56" y="-2">/Authors/2</text><text class="sub" x="-56" y="13">state + links</text></g>
+        <g class="g-node form" transform="translate(120 430)"><rect x="-68" y="-23" width="136" height="46" rx="10"/><text x="-56" y="-2">/Books/2/form</text><text class="sub" x="-56" y="13">HAL-Forms template</text></g>
+
+        <g id="packets"></g>
+      </svg>
+      <div class="g-caption">// resources and the link relations between them</div>
+    </div>
+  </div>
+</header>
+
+<section class="foundation" style="padding-top:8px">
+  <div class="wrap">
+    <div class="foundation-box reveal">
+      <div class="stack-chain"><span class="me">HAL</span><i>→</i><a href="https://wertzui.github.io/RESTworld/">RESTworld</a></div>
+      <p><b>Base library of RESTworld.</b> <a href="https://wertzui.github.io/RESTworld/">RESTworld</a> uses <code>HAL.Common</code>, <code>HAL.AspNetCore.OData</code> and <code>HAL.Client.Net</code> from this repository.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WHAT IT IS ======================= -->
+<section id="what">
+  <div class="wrap">
+    <div class="kicker reveal">Concepts</div>
+    <h2 class="reveal">Document structure and <span class="grad-text">link following</span></h2>
+    <p class="section-lead reveal">
+      With HATEOAS a client starts at one entry URL and obtains every other URL from the responses. Each link carries a
+      <b>link relation</b> (<code>rel</code>) that names its meaning. HAL defines the JSON layout: the resource state at the root,
+      links in <code>_links</code>, related resources in <code>_embedded</code>. HAL-Forms adds <code>_templates</code>, which
+      describe how to change the state: method, target and fields.
+    </p>
+
+    <div class="split reveal">
+      <div>
+        <div class="stack-label">// URLs built in the client</div>
+        <div class="window box" style="height:300px">
+          <div class="window-bar"><i></i><i></i><i></i><span>BookshopClient.cs</span></div>
+          <div class="code" data-lang="cs"><script type="text/plain">// the route scheme is part of the client
+var book = await http.GetFromJsonAsync<Book>(
+    $"{baseUrl}/Books/{id}");
+var author = await http.GetFromJsonAsync<Author>(
+    $"{baseUrl}/Authors/{book.AuthorId}");
+
+// a changed route requires a changed client</script></div>
+        </div>
+      </div>
+      <div>
+        <div class="stack-label net">// links followed by relation</div>
+        <div class="window box net" style="height:300px">
+          <div class="window-bar"><i></i><i></i><i></i><span>BookshopClient.cs</span></div>
+          <div class="code" data-lang="cs"><script type="text/plain">// the href comes from the response
+var book = await bookLink.FollowGetAsync<BookDto>(client);
+book.EnsureSuccessStatusCode();
+
+var author = await book.Resource
+    .FindLink("author")!
+    .FollowGetAsync<AuthorDto>(client);
+
+// "author" is a relation; the server provides its href</script></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="four">
+      <div class="card reveal">
+        <span class="key">STATE</span>
+        <h3>Resource state</h3>
+        <p>A <code>Resource&lt;T&gt;</code> serializes <code>T</code> at the root of the object, next to the reserved members.</p>
+        <div class="code" data-lang="json"><script type="text/plain">{ "id": 2,
+  "title": "Cosmos",
+  "year": 1980 }</script></div>
+      </div>
+      <div class="card reveal">
+        <span class="key">_links</span>
+        <h3>Links</h3>
+        <p>Maps each <code>rel</code> to an array of links. An <code>href</code> can be a URI template.</p>
+        <div class="code" data-lang="json"><script type="text/plain">"_links": {
+  "self":   [{ "href": ".../Books/2" }],
+  "author": [{ "href": ".../Authors/2" }]
+}</script></div>
+      </div>
+      <div class="card reveal">
+        <span class="key">_embedded</span>
+        <h3>Embedded resources</h3>
+        <p>Related resources inside the response. Each embedded item has its own <code>_links</code>.</p>
+        <div class="code" data-lang="json"><script type="text/plain">"_embedded": {
+  "items": [
+    { "id": 1, "_links": { "self": [...] } },
+    { "id": 2, "_links": { "self": [...] } }
+  ]
+}</script></div>
+      </div>
+      <div class="card reveal">
+        <span class="key">_templates</span>
+        <h3>Form templates</h3>
+        <p>HAL-Forms: method, target, content type and the properties with their validation rules.</p>
+        <div class="code" data-lang="json"><script type="text/plain">"_templates": { "default": {
+  "method": "PUT",
+  "target": ".../Books/2",
+  "properties": [ { "name": "title", ... } ]
+} }</script></div>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <div><strong class="grad-text">4 + 1</strong><span>packages: 4 on NuGet, 1 on npm</span></div>
+      <div><strong class="grad-net">3</strong><span>extension interfaces for form generation</span></div>
+      <div><strong class="grad-text">net11.0</strong><span>target framework of the .NET libraries</span></div>
+      <div><strong class="grad-ng">138</strong><span>.NET tests in the repository (MSTest, passing)</span></div>
+    </div>
+
+    <div class="specs reveal">
+      <span>Specifications:</span>
+      <a href="https://tools.ietf.org/html/draft-kelly-json-hal-08">IETF HAL draft</a>
+      <a href="http://stateless.co/hal_specification.html">Informal HAL documentation</a>
+      <a href="https://rwcbook.github.io/hal-forms/">HAL-Forms</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= EXPLORER ======================= -->
+<section id="explorer">
+  <div class="wrap">
+    <div class="kicker reveal">Example</div>
+    <h2 class="reveal">Link <span class="grad-text">explorer</span></h2>
+    <p class="section-lead reveal">
+      Captured responses of a sample bookshop API built with <code>HAL.AspNetCore</code> (host replaced with <code>api.example.com</code>).
+      Selecting a link in the document or in the link list requests the linked document. The code panel shows the client calls
+      for the current path in C# and TypeScript.
+    </p>
+
+    <div class="explorer reveal" id="explorer-app">
+      <div class="window hal ex-doc">
+        <div class="window-bar"><i></i><i></i><i></i><span id="ex-url">GET https://api.example.com/</span>
+          <button class="mini" id="ex-back" disabled>← back</button>
+          <button class="mini" id="ex-tour">▶ sample path</button>
+          <button class="mini" id="ex-reset">↺ reset</button>
+        </div>
+        <div class="code" id="ex-json"></div>
+      </div>
+      <div class="ex-side">
+        <div class="card ex-links">
+          <h4><span>Links in this document</span><em id="ex-count"></em></h4>
+          <div id="ex-links"></div>
+        </div>
+        <div class="window ex-trace">
+          <div class="window-bar"><span>client code for this path</span>
+            <div class="tabs" data-tabs>
+              <button class="tab active" data-tab="x-cs">C#</button>
+              <button class="tab" data-tab="x-ts">TypeScript</button>
+            </div>
+          </div>
+          <div class="code" id="ex-code"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-stats reveal">
+      <div><strong class="grad-text" id="st-req">1</strong><span>requests sent</span></div>
+      <div><strong class="grad-net">1</strong><span>URL in the client code (entry point)</span></div>
+      <div><strong class="grad-ng" id="st-links">0</strong><span>links followed</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SERVER ======================= -->
+<section id="server" class="accent-net">
+  <div class="wrap">
+    <div class="kicker net reveal">HAL.AspNetCore</div>
+    <h2 class="reveal">Controllers, factories <span class="grad-net">and output</span></h2>
+    <p class="section-lead reveal">
+      Controllers derive from <code>HalControllerBase</code> and return <code>Resource&lt;T&gt;</code> objects created by <code>IResourceFactory</code>.
+      <code>ILinkFactory</code> generates hrefs from action and controller names. The JSON is the output of the controllers shown (trimmed).
+    </p>
+
+    <div class="split eq reveal">
+      <div>
+        <div class="stack-label net">// you write (C#)</div>
+        <div class="window box net">
+          <div class="window-bar"><i></i><i></i><i></i><span>Program.cs · BooksController.cs · HomeController.cs</span></div>
+          <div class="code" data-lang="cs"><script type="text/plain">// Program.cs
+builder.Services.AddHttpContextAccessor();  // link factory needs it
+builder.Services
+    .AddControllers(o =>
+    {
+        o.OutputFormatters.RemoveType<ODataOutputFormatter>();
+        o.InputFormatters.RemoveType<ODataInputFormatter>();
+    })
+    .AddOData()
+    .AddHALOData();     // AddHAL() + the OData factories
+
+// BooksController.cs
+[Route("[controller]")]
+public class BooksController(
+    IODataResourceFactory resources,
+    ILinkFactory links,
+    IFormFactory forms) : HalControllerBase
+{
+    [HttpGet]
+    public ActionResult<Resource<Page>> GetList(
+        ODataQueryOptions<BookListDto> options)
+    {
+        var books = options.ApplyTo(all.AsQueryable())
+            .Cast<BookListDto>().ToArray();
+
+        // maxTop: 2 limits the page size in this example
+        return Ok(resources
+            .CreateForODataListEndpointUsingSkipTopPaging(
+                books, _ => "items", b => b.Id,
+                options.RawValues,
+                maxTop: 2, totalCount: all.Length));
+    }
+
+    [HttpGet("{id}")]
+    public ActionResult<Resource<BookDto>> Get(int id)
+    {
+        var book = Books.First(b => b.Id == id);
+
+        // adds the self link
+        var resource = resources.CreateForEndpoint(
+            book, routeValues: new { id });
+
+        // a custom relation
+        resource.AddLink("author", links.Create(
+            action: "Get", controller: "Authors",
+            values: new { id = book.AuthorId }));
+
+        // link to the HAL-Forms document of this resource
+        links.AddFormLinkForExistingLinkTo(resource, "self",
+            action: "GetForm", routeValues: new { id });
+
+        return Ok(resource);
+    }
+
+    [HttpGet("{id}/form")]
+    public async Task<ActionResult<FormsResource>> GetForm(int id)
+    {
+        var book = Books.First(b => b.Id == id);
+        var form = await forms.CreateResourceForEndpointAsync<
+            BookDto, BookDto>(book, HttpMethod.Put, "Edit book",
+                action: "Update", routeValues: new { id });
+        return Ok(form);
+    }
+}
+
+// HomeController.cs - the entry point
+[Route("")]
+public class HomeController(IResourceFactory resources)
+    : HalControllerBase
+{
+    [HttpGet]
+    public ActionResult<Resource> Index() => Ok(
+        resources.CreateForHomeEndpoint(
+            "shop", "https://docs.example.com/rels/{rel}"));
+}</script></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="tabs" data-tabs>
+          <button class="tab active" data-tab="s-book">GET /Books/2</button>
+          <button class="tab" data-tab="s-list">GET /Books?$top=2</button>
+          <button class="tab" data-tab="s-home">GET /</button>
+          <button class="tab" data-tab="s-form">GET /Books/2/form</button>
+        </div>
+        <div class="panels">
+          <div class="panel active" id="s-book">
+            <div class="window box hal">
+              <div class="window-bar"><span>Accept: application/hal+json</span></div>
+              <div class="code" data-lang="json"><script type="text/plain">{
+  "id": 2,
+  "title": "Cosmos",
+  "year": 1980,
+  "price": 18,
+  "genre": "science",
+  "inStock": true,
+  "authorId": 2,
+  "_links": {
+    "self": [{
+      "href": "https://api.example.com/Books/2", "name": "self" }],
+    "author": [{ "href": "https://api.example.com/Authors/2" }],
+    "https://api.example.com/Books/2/form": [{
+      "href": "https://api.example.com/Books/2", "name": "self" }]
+  }
+}
+
+// the rel of the form link is the URL of the HAL-Forms document
+// that describes how to change the linked resource</script></div>
+            </div>
+          </div>
+          <div class="panel" id="s-list">
+            <div class="window box hal">
+              <div class="window-bar"><span>Accept: application/hal+json</span></div>
+              <div class="code" data-lang="json"><script type="text/plain">{
+  "currentPage": 1,
+  "totalPages": 2,
+  "_embedded": {
+    "items": [
+      { "id": 1, "title": "Notes on the Analytical Engine",
+        "year": 1843, "_links": { "self": [{
+          "href": "https://api.example.com/Books/1",
+          "name": "Get" }] } },
+      { "id": 2, "title": "Cosmos", "year": 1980,
+        "_links": { "self": [{
+          "href": "https://api.example.com/Books/2",
+          "name": "Get" }] } }
+    ]
+  },
+  "_links": {
+    "self": [{ "href": "https://api.example.com/Books?$top=2",
+               "name": "self" }],
+    "first": [{
+      "href": "https://api.example.com/Books?$skip=0&$top=2",
+      "name": "first" }],
+    "next": [{
+      "href": "https://api.example.com/Books?$skip=2&$top=2",
+      "name": "next" }],
+    "last": [{
+      "href": "https://api.example.com/Books?$skip=2&$top=2",
+      "name": "last" }]
+  }
+}</script></div>
+            </div>
+          </div>
+          <div class="panel" id="s-home">
+            <div class="window box hal">
+              <div class="window-bar"><span>Accept: application/hal+json</span></div>
+              <div class="code" data-lang="json"><script type="text/plain">{
+  "_links": {
+    "shop:Authors": [
+      { "href": "https://api.example.com/Authors",
+        "name": "GetList" },
+      { "href": "https://api.example.com/Authors/{id}",
+        "name": "Get" }
+    ],
+    "shop:Books": [
+      { "href": "https://api.example.com/Books{?$filter,$orderby,$top,$skip}",
+        "name": "GetList", "templated": true },
+      { "href": "https://api.example.com/Books/{id}", "name": "Get" },
+      { "href": "https://api.example.com/Books/{id}/form",
+        "name": "GetForm" },
+      { "href": "https://api.example.com/Books/{id}", "name": "Update" }
+    ],
+    "self": [{ "href": "https://api.example.com/", "name": "self" }],
+    "curies": [{
+      "href": "https://docs.example.com/rels/{rel}",
+      "name": "shop", "templated": true }]
+  }
+}
+
+// CreateForHomeEndpoint walked every action of every controller</script></div>
+            </div>
+          </div>
+          <div class="panel" id="s-form">
+            <div class="window box hal">
+              <div class="window-bar"><span>Accept: application/hal+json</span></div>
+              <div class="code" data-lang="json"><script type="text/plain">{
+  "_templates": { "default": {
+    "contentType": "application/json",
+    "method": "PUT",
+    "target": "https://api.example.com/Books/2",
+    "title": "Edit book",
+    "properties": [
+      { "name": "title", "prompt": "Title", "type": "text",
+        "required": true, "minLength": 1, "maxLength": 100,
+        "value": "Cosmos" },
+      { "name": "year", "prompt": "Year", "type": "number",
+        "required": true, "min": 1450, "max": 2100, "step": 1,
+        "value": 1980 },
+      { "name": "genre", "prompt": "Genre", "required": true,
+        "options": {
+          "inline": [
+            { "prompt": "Fiction", "value": "fiction" },
+            { "prompt": "Science", "value": "science" },
+            { "prompt": "History", "value": "history" } ],
+          "minItems": 1, "maxItems": 1,
+          "selectedValues": ["science"] } },
+      { "name": "inStock", "prompt": "InStock", "type": "bool",
+        "required": true, "value": true }
+    ]
+  } },
+  "_links": { "self": [{
+    "href": "https://api.example.com/Books/2", "name": "self" }] }
+}
+// trimmed: the id, price and authorId properties are omitted</script></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hooks reveal">
+      <div class="card"><h4>IResourceFactory</h4><p><code>CreateForEndpoint</code> adds the <code>self</code> link. <code>CreateForListEndpoint</code> embeds the items, each with a link to its GET endpoint. <code>CreateForListEndpointWithPaging</code> adds a <code>Page</code>. <code>CreateForHomeEndpoint</code> links the actions of all controllers.</p></div>
+      <div class="card"><h4>ILinkFactory</h4><p>Creates links from action and controller names: <code>Create</code>, <code>CreateTemplated</code>, <code>CreateAllLinks</code>, <code>AddSelfLinkTo</code>, <code>AddFormLinkForExistingLinkTo</code>, <code>AddSwaggerUiCurieLinkTo</code>.</p></div>
+      <div class="card"><h4>IODataResourceFactory</h4><p>Creates paged list resources from OData <code>$filter</code>, <code>$top</code> and <code>$skip</code>, with <code>first</code>, <code>prev</code>, <code>next</code> and <code>last</code> links. The list link on the home resource is templated.</p></div>
+      <div class="card"><h4>HalControllerBase</h4><p>Sets <code>[ApiController]</code> and <code>[Produces("application/hal+json")]</code>.</p></div>
+      <div class="card"><h4>AddHAL()</h4><p>Registers the factories and configures <code>System.Text.Json</code>: converters for resources and forms, <code>DateOnly</code>, <code>TimeOnly</code>, camel-cased enums and <code>WhenWritingDefault</code>. Requires <code>IHttpContextAccessor</code>.</p></div>
+      <div class="card"><h4>UseAcceptHeaders()</h4><p>Optional middleware that adds an <code>IAcceptHeaderFeature</code> with the parsed <code>Accept</code> media types to each request. The factories accept an optional <code>ApiVersion</code> for versioned links.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FORMS ======================= -->
+<section id="forms">
+  <div class="wrap">
+    <div class="kicker reveal">HAL-Forms</div>
+    <h2 class="reveal">Template generation <span class="grad-text">from DTO types</span></h2>
+    <p class="section-lead reveal">
+      <code>IFormFactory</code> reflects over a DTO type and creates a HAL-Forms template: HTTP method, target and one property per member
+      with type, validation rules and options. <code>DataAnnotations</code> attributes control the metadata; enums become inline options and foreign keys option links.
+    </p>
+
+    <div class="split pair reveal">
+      <div>
+        <div class="tabs" data-tabs>
+          <button class="tab active net" data-tab="f-dto">BookDto.cs</button>
+          <button class="tab net" data-tab="f-custom">Customize</button>
+        </div>
+        <div class="panels">
+          <div class="panel active" id="f-dto">
+            <div class="window net"><div class="window-bar"><span>BookDto.cs</span></div><div class="code" data-lang="cs"><script type="text/plain">public enum Genre { Fiction, Science, History }
+
+public class BookDto
+{
+    public int Id { get; set; }            // read-only
+
+    [Required, StringLength(100, MinimumLength = 1)]
+    public string Title { get; set; } = "";
+
+    [Range(1450, 2100)]
+    public int Year { get; set; }
+
+    public decimal Price { get; set; }     // number, step 0.01
+    public Genre Genre { get; set; }       // inline options
+    public bool InStock { get; set; }      // type "bool"
+    public int AuthorId { get; set; }
+}</script></div></div>
+          </div>
+          <div class="panel" id="f-custom">
+            <div class="window net"><div class="window-bar"><span>Program.cs · customizations</span></div><div class="code" data-lang="cs"><script type="text/plain">// BookEditDto: [ForeignKey(nameof(Author))] int AuthorId
+//              + AuthorDto? Author
+
+// a foreign key becomes a dropdown; its options live at a link
+public class AuthorForeignKeyLinkFactory(ILinkFactory linkFactory)
+    : IForeignKeyLinkFactory
+{
+    public bool CanCreateLink(Type listDtoType)
+        => listDtoType == typeof(AuthorDto);
+
+    public OptionsLink? CreateLink(Type listDtoType)
+        => new OptionsLink(linkFactory
+            .Create(action: "GetList", controller: "Authors").Href);
+}
+
+// tweak one property of one DTO
+public class TitlePlaceholder
+    : PropertyTemplateGenerationCustomization<BookEditDto, string>
+{
+    public TitlePlaceholder() : base(b => b.Title) { }
+
+    public override ValueTask ApplyAsync(PropertyInfo propertyInfo,
+        Property halFormsProperty, IFormTemplateFactory factory)
+    {
+        halFormsProperty.Placeholder = "e.g. Cosmos";
+        return ValueTask.CompletedTask;
+    }
+}
+
+builder.Services.AddSingleton<IForeignKeyLinkFactory,
+    AuthorForeignKeyLinkFactory>();
+builder.AddPropertyTemplateGenerationCustomization<TitlePlaceholder>();</script></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tabs" data-tabs>
+          <button class="tab active" data-tab="g-json">GET /Books/2/form</button>
+          <button class="tab" data-tab="g-fk">with the customizations</button>
+        </div>
+        <div class="panels">
+          <div class="panel active" id="g-json">
+            <div class="window hal"><div class="window-bar"><span>template.properties (excerpt)</span></div><div class="code" data-lang="json"><script type="text/plain">{ "name": "title", "prompt": "Title", "type": "text",
+  "required": true, "minLength": 1, "maxLength": 100,
+  "value": "Cosmos" }
+
+{ "name": "year", "prompt": "Year", "type": "number",
+  "required": true, "min": 1450, "max": 2100, "step": 1,
+  "regex": "^(\\+|-)?\\d+$", "value": 1980 }
+
+{ "name": "genre", "prompt": "Genre", "required": true,
+  "options": {
+    "inline": [
+      { "prompt": "Fiction", "value": "fiction" },
+      { "prompt": "Science", "value": "science" },
+      { "prompt": "History", "value": "history" } ],
+    "minItems": 1, "maxItems": 1,
+    "selectedValues": ["science"] } }
+
+{ "name": "inStock", "prompt": "InStock", "type": "bool",
+  "required": true, "value": true }</script></div></div>
+          </div>
+          <div class="panel" id="g-fk">
+            <div class="window hal"><div class="window-bar"><span>template.properties (excerpt)</span></div><div class="code" data-lang="json"><script type="text/plain">{ "name": "title", "placeholder": "e.g. Cosmos",
+  "prompt": "Title", "type": "text", "required": true,
+  "value": "Cosmos" }
+
+{ "name": "authorId", "prompt": "AuthorId", "required": true,
+  "min": -2147483648, "max": 2147483647, "step": 1,
+  "options": {
+    "link": { "href": "https://api.example.com/Authors" },
+    "promptField": "name",
+    "valueField": "id",
+    "minItems": 1, "maxItems": 1,
+    "selectedValues": [2] } }
+
+// no "type": the options decide the control. The client
+// fetches the Authors list and renders a select.
+// (regex omitted here)</script></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mapgrid reveal">
+      <div class="map"><span class="a">[Required]</span><span class="arrow">→</span><span class="b">required</span></div>
+      <div class="map"><span class="a">[StringLength] [Min/MaxLength]</span><span class="arrow">→</span><span class="b">minLength / maxLength</span></div>
+      <div class="map"><span class="a">[Range] [Step]</span><span class="arrow">→</span><span class="b">min / max / step</span></div>
+      <div class="map"><span class="a">[RegularExpression]</span><span class="arrow">→</span><span class="b">regex</span></div>
+      <div class="map"><span class="a">[Display] [DisplayName]</span><span class="arrow">→</span><span class="b">prompt / placeholder</span></div>
+      <div class="map"><span class="a">[DataType] [UIHint]</span><span class="arrow">→</span><span class="b">type (textarea, email …)</span></div>
+      <div class="map"><span class="a">[Editable(false)] [ReadOnly]</span><span class="arrow">→</span><span class="b">readOnly</span></div>
+      <div class="map"><span class="a">[ConcurrencyCheck] [Timestamp]</span><span class="arrow">→</span><span class="b">type "hidden"</span></div>
+      <div class="map"><span class="a">enum, [AllowedValues] [DeniedValues]</span><span class="arrow">→</span><span class="b">options.inline</span></div>
+      <div class="map"><span class="a">[ForeignKey]</span><span class="arrow">→</span><span class="b">options.link</span></div>
+      <div class="map"><span class="a">[FileExtensions]</span><span class="arrow">→</span><span class="b">type "file"</span></div>
+      <div class="map"><span class="a">IPropertyExtensionData</span><span class="arrow">→</span><span class="b">your own keys</span></div>
+    </div>
+
+    <div class="hooks reveal">
+      <div class="card"><h4>IFormsResourceGenerationCustomization</h4><p>Modifies the <code>FormsResource</code> after it is created, for example to add templates.</p></div>
+      <div class="card"><h4>IPropertyTemplateGenerationCustomization</h4><p>Decides which properties are included and which metadata each carries: type, validators, options. Derive from <code>PropertyTemplateGenerationCustomization&lt;TDto, TProperty&gt;</code> for a single property.</p></div>
+      <div class="card"><h4>IPropertyValueGenerationCustomization</h4><p>Sets the value pre-filled into each property. Customizations run in <code>Order</code>; <code>Exclusive</code> ones replace the defaults.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= .NET CLIENT ======================= -->
+<section id="dotnet" class="accent-net">
+  <div class="wrap">
+    <div class="kicker net reveal">HAL.Client.Net</div>
+    <h2 class="reveal">Navigating with <span class="grad-net">IHalClient</span></h2>
+    <p class="section-lead reveal">
+      <code>IHalClient</code> is built on <code>IHttpClientFactory</code>. Calls return a <code>HalResponse&lt;T&gt;</code> that holds either the resource or
+      <code>ProblemDetails</code>. <code>FindLink</code> selects a link by rel and optional name, the <code>Follow*</code> extension methods request it,
+      and <code>uriParameters</code> fill URI templates.
+    </p>
+
+    <div class="tabs reveal" data-tabs>
+      <button class="tab active net" data-tab="d-reg">Register</button>
+      <button class="tab net" data-tab="d-follow">Follow links</button>
+      <button class="tab net" data-tab="d-page">Paging</button>
+      <button class="tab net" data-tab="d-write">Read and write</button>
+      <button class="tab net" data-tab="d-fail">Errors and versions</button>
+    </div>
+    <div class="panels reveal">
+      <div class="panel active" id="d-reg">
+        <p class="rung-info"><b>Registration.</b> <code>AddHalClient</code> registers a singleton <code>IHalClient</code>. Named clients for several APIs are resolved through <code>IHalClientFactory</code>.</p>
+        <div class="window net"><div class="window-bar"><span>Program.cs</span></div><div class="code" data-lang="cs"><script type="text/plain">// one client; the lambda configures the underlying HttpClient (optional)
+builder.Services.AddHalClient((_, http) =>
+    http.DefaultRequestHeaders.Add("X-Api-Key", "my-key"));
+
+// several APIs: named clients behind IHalClientFactory
+builder.Services.AddHalClientFactoy(["shop", "billing"], (_, http) => { /* shared setup */ });
+
+public class ShopService(IHalClientFactory factory)
+{
+    private readonly IHalClient _client = factory.GetClient("shop");
+}</script></div></div>
+      </div>
+      <div class="panel" id="d-follow">
+        <p class="rung-info"><b>Entry point and link selection.</b> The list link on the home resource is templated; <code>uriParameters</code> supply the values.</p>
+        <div class="window net"><div class="window-bar"><span>Browse.cs</span></div><div class="code" data-lang="cs"><script type="text/plain">var home = await client.GetAsync(new Uri("https://api.example.com/"));   // entry point
+home.EnsureSuccessStatusCode();
+
+// "shop:Books" has several links; the name selects one
+Link list = home.Resource.FindLink("shop:Books", name: "GetList")!;   // Books{?$filter,$orderby,$top,$skip}
+
+var page = await list.FollowGetAsync<Page>(client, new Dictionary<string, object> { ["$top"] = 2 });
+page.EnsureSuccessStatusCode();
+
+Console.WriteLine($"page {page.Resource.State!.CurrentPage} of {page.Resource.State.TotalPages}");</script></div></div>
+      </div>
+      <div class="panel" id="d-page">
+        <p class="rung-info"><b>Paging.</b> The <code>next</code> link is present while another page exists. Embedded items have their own <code>self</code> links.</p>
+        <div class="window net"><div class="window-bar"><span>AllPages.cs</span></div><div class="code" data-lang="cs"><script type="text/plain">var hrefs = new List<string>();
+HalResponse<Resource<Page>> current = page;
+while (true)
+{
+    foreach (var item in current.Resource!.Embedded!["items"])
+        hrefs.Add(item.FindLink("self")!.Href);
+
+    var next = current.Resource.FindLink("next");
+    if (next is null) break;
+
+    current = await next.FollowGetAsync<Page>(client);
+    current.EnsureSuccessStatusCode();
+}</script></div></div>
+      </div>
+      <div class="panel" id="d-write">
+        <p class="rung-info"><b>Read and write.</b> <code>FollowPutAsync</code> sends the body to the href of the link. <code>FollowPostAsync</code>, <code>FollowDeleteAsync</code> and <code>FollowAsync</code> work the same way.</p>
+        <div class="window net"><div class="window-bar"><span>Edit.cs</span></div><div class="code" data-lang="cs"><script type="text/plain">var book = await bookLink.FollowGetAsync<BookDto>(client);
+book.EnsureSuccessStatusCode();
+
+var author = await book.Resource.FindLink("author")!.FollowGetAsync<AuthorDto>(client);
+Console.WriteLine($"{book.Resource.State!.Title} by {author.Resource!.State!.Name}");
+
+var self = book.Resource.FindLink("self")!;
+var saved = await self.FollowPutAsync<BookDto, BookDto>(
+    client, book.Resource.State with { InStock = true });
+
+if (saved.Succeeded)
+    Console.WriteLine("saved " + saved.Resource.State!.Title);
+else
+    Console.WriteLine(saved.ProblemDetails.Title);</script></div></div>
+      </div>
+      <div class="panel" id="d-fail">
+        <p class="rung-info"><b>Errors and versions.</b> <code>Succeeded</code> tells the compiler which of <code>Resource</code> and <code>ProblemDetails</code> is set. The <code>version</code> parameter adds <code>v=…</code> to each <code>Accept</code> header the client sends.</p>
+        <div class="window net"><div class="window-bar"><span>Errors.cs</span></div><div class="code" data-lang="cs"><script type="text/plain">var missing = await client.GetAsync<BookDto>(new Uri("https://api.example.com/Books/99"));
+
+if (missing.Succeeded)
+    Console.WriteLine(missing.Resource.State!.Title);          // Resource is non-null here
+else
+    Console.WriteLine($"{(int)missing.StatusCode} {missing.ProblemDetails.Title}");   // 404 Not Found
+
+// Accept: application/hal+json; v=2, application/json; v=2
+var v2 = await client.GetAsync<BookDto>(new Uri("https://api.example.com/Books/2"), version: "2");
+
+// SendHttpRequestAsync returns the raw HttpResponseMessage</script></div></div>
+      </div>
+    </div>
+
+    <div class="window run-out reveal">
+      <div class="window-bar"><i></i><i></i><i></i><span>console output of the snippets above against the sample API</span></div>
+      <div class="code" data-lang="out"><script type="text/plain">page 1 of 2
+https://api.example.com/Books/1 | https://api.example.com/Books/2 | https://api.example.com/Books/3
+Cosmos by Carl Sagan
+saved Cosmos
+404 succeeded=False problem=Not Found
+v2: OK</script></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ANGULAR CLIENT ======================= -->
+<section id="angular" class="accent-ng">
+  <div class="wrap">
+    <div class="kicker ng reveal">@wertzui/ngx-hal-client</div>
+    <h2 class="reveal">HalClient and <span class="grad-ng">form services</span></h2>
+    <p class="section-lead reveal">
+      <code>HalClient</code> wraps Angular''s <code>HttpClient</code> and returns <code>Resource &amp; TDto</code> objects with <code>findLink</code>,
+      <code>findEmbedded</code> and <code>fillTemplate</code>. <code>FormService</code> and <code>SignalFormService</code> create Reactive Forms
+      or Signal Forms, including validators, from HAL-Forms templates.
+    </p>
+
+    <div class="tabs reveal" data-tabs>
+      <button class="tab active ng" data-tab="a-set">Setup</button>
+      <button class="tab ng" data-tab="a-follow">Follow links</button>
+      <button class="tab ng" data-tab="a-form">Reactive form</button>
+      <button class="tab ng" data-tab="a-signal">Signal form</button>
+    </div>
+    <div class="panels reveal">
+      <div class="panel active" id="a-set">
+        <p class="rung-info"><b>Providers.</b> <code>provideHalClient()</code> registers <code>HalClient</code>, <code>FormService</code> and <code>SignalFormService</code>. It also patches <code>Date.prototype.toJSON</code> so that serialized dates keep the time zone offset; <code>restoreDefaultToJson()</code> reverts the patch.</p>
+        <div class="window ng"><div class="window-bar"><span>app.config.ts</span></div><div class="code" data-lang="ts"><script type="text/plain">import { ApplicationConfig } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHalClient } from '@wertzui/ngx-hal-client';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideHttpClient(),   // HalClient is built on Angular's HttpClient
+    provideHalClient(),    // HalClient, FormService, SignalFormService
+  ],
+};
+
+// model classes:
+//   Resource            _links + _embedded, findLink() / findLinks() / findEmbedded()
+//   ListResource<T>     _embedded.items is always an array
+//   PagedListResource   adds currentPage, totalPages and first/prev/next/last links
+//   FormsResource       adds _templates
+//   ProblemDetails      RFC 7807 error responses, itself a Resource</script></div></div>
+      </div>
+      <div class="panel" id="a-follow">
+        <p class="rung-info"><b>Requests and links.</b> A <code>Resource</code> requires a <code>self</code> link. ISO date strings in the payload are parsed into <code>Date</code>. Errors are returned as <code>ProblemDetails</code> in the same <code>HttpResponse</code>.</p>
+        <div class="window ng"><div class="window-bar"><span>bookshop.ts</span></div><div class="code" data-lang="ts"><script type="text/plain">@Injectable({ providedIn: 'root' })
+export class Bookshop {
+  private readonly hal = inject(HalClient);
+
+  async browse(entryPoint: string) {
+    const home = await this.hal.getResource<object>(entryPoint);
+    if (!home.ok || !home.body || ProblemDetails.isProblemDetails(home.body)) return;
+
+    // templated link: Books{?$filter,$orderby,$top,$skip}
+    const url = home.body.findLink('shop:Books', 'GetList')!.fillTemplate({ $top: '2' });
+    const list = await this.hal.getListResource<BookListDto>(url);
+    if (!list.ok || !list.body || ProblemDetails.isProblemDetails(list.body)) return;
+
+    for (const item of list.body._embedded.items)
+      console.log(item.id, item.title, item.findLink('self')!.href);
+
+    const next = list.body.findLink('next');
+    if (next) await this.hal.getListResource<BookListDto>(next.href);
+  }
+}</script></div></div>
+      </div>
+      <div class="panel" id="a-form">
+        <p class="rung-info"><b>Reactive Forms.</b> A resource links to its HAL-Forms document through a rel that is a URL; <code>getFormLinkHrefs()</code> returns those rels. <code>FormService</code> creates a <code>FormGroup</code> per template with <code>required</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, <code>pattern</code> and <code>email</code> validators.</p>
+        <div class="window ng"><div class="window-bar"><span>book-edit.ts</span></div><div class="code" data-lang="ts"><script type="text/plain">const [formHref] = book.body.getFormLinkHrefs();   // rels that are URLs = HAL-Forms documents
+const form = await this.hal.getFormsResource(formHref);
+if (!form.ok || !form.body || ProblemDetails.isProblemDetails(form.body)) return;
+
+const templates = (form.body as FormsResource)._templates;
+const groups = this.formService.createFormGroupsFromTemplates(templates);   // one FormGroup per template
+
+const edit = templates['default']!;
+await this.hal.putAndGetResultAsResource<BookDto>(edit.target!, groups['default'].getRawValue());
+
+// also on HalClient: postAndGetResultAs…, delete(uri), and request() with your own factory</script></div></div>
+      </div>
+      <div class="panel" id="a-signal">
+        <p class="rung-info"><b>Signal Forms.</b> <code>SignalFormService</code> returns a <code>SignalForm</code>: a writable <code>model</code> signal and the <code>form</code> field tree. A model passed as second argument replaces the template values.</p>
+        <div class="window ng"><div class="window-bar"><span>book-edit.signal.ts</span></div><div class="code" data-lang="ts"><script type="text/plain">const signalForms = this.signalFormService.createSignalFormsFromTemplates(templates);
+const { model, form } = signalForms['default'];      // WritableSignal + FieldTree
+
+model.set({ ...model(), title: 'Cosmos, 2nd edition' });
+
+// pre-populate from your own model instead of the template values
+this.signalFormService.createSignalFormsFromTemplates(templates, {
+  default: { title: 'Cosmos' },
+});
+
+// collections: createSignalFormArrayFromTemplates(numberedTemplates, ignoredProperties, model)</script></div></div>
+      </div>
+    </div>
+
+    <div class="bullets reveal">
+      <div><b>Typing.</b> <code>getResource&lt;BookDto&gt;()</code> returns <code>Resource &amp; BookDto</code>: the HAL members and the DTO properties are on one object.</div>
+      <div><b>Lists.</b> <code>getListResource</code> returns a <code>ListResource</code> whose <code>_embedded.items</code> is always an array. <code>PagedListResource</code> and <code>PagedListFormsResource</code> add paging and templates.</div>
+      <div><b>Peer dependencies:</b> Angular 22 (<code>common</code>, <code>core</code>, <code>forms</code>) and <code>uri-templates-es</code>.</div>
+      <div><b>Used by RESTworld.</b> The Angular components of <a href="https://wertzui.github.io/RESTworld/">RESTworld</a> build on this client.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FEATURES ======================= -->
+<section id="features">
+  <div class="wrap">
+    <div class="kicker reveal">Reference</div>
+    <h2 class="reveal">Feature <span class="grad-text">overview</span></h2>
+    <p class="section-lead reveal">Four NuGet packages (<code>HAL.Common</code>, <code>HAL.AspNetCore</code>, <code>HAL.AspNetCore.OData</code>, <code>HAL.Client.Net</code>) and one npm package (<code>@wertzui/ngx-hal-client</code>).</p>
+
+    <div class="feature-legend"><span class="l-hal">HAL &amp; forms</span><span class="l-net">ASP.NET Core</span><span class="l-web">.NET client</span><span class="l-ng">Angular</span></div>
+    <div class="features" id="feature-grid"></div>
+  </div>
+</section>
+
+<!-- ======================= DOCS + AGENTS ======================= -->
+<section id="docs">
+  <div class="wrap">
+    <div class="kicker reveal">Documentation</div>
+    <h2 class="reveal">Guides in <span class="grad-text">the repository</span></h2>
+    <p class="section-lead reveal">Markdown guides in <code>documentation/</code>. The forms guide contains the attribute reference for HAL-Forms generation.</p>
+
+    <div class="docs-grid">
+      <a class="card doc-card reveal" href="https://github.com/wertzui/HAL/blob/main/documentation/hal-aspnetcore.md"><span class="file">documentation/hal-aspnetcore.md</span><h3>HAL.AspNetCore</h3><p>Resource, form and link factories, the home endpoint, paging, content negotiation.</p></a>
+      <a class="card doc-card reveal" href="https://github.com/wertzui/HAL/blob/main/documentation/hal-forms-generation.md"><span class="file">documentation/hal-forms-generation.md</span><h3>HAL-Forms generation</h3><p>Attribute reference, type mapping and the three customization hooks.</p></a>
+      <a class="card doc-card reveal" href="https://github.com/wertzui/HAL/blob/main/documentation/hal-client-net.md"><span class="file">documentation/hal-client-net.md</span><h3>HAL.Client.Net</h3><p>Registration, HTTP methods, link navigation, responses and URI templates.</p></a>
+      <a class="card doc-card reveal" href="https://github.com/wertzui/HAL/blob/main/documentation/hal-client-angular.md"><span class="file">documentation/hal-client-angular.md</span><h3>HAL.Client.Angular</h3><p>Setup, <code>HalClient</code>, <code>FormService</code>, <code>SignalFormService</code> and dates.</p></a>
+    </div>
+
+    <div class="split" style="margin-top:56px">
+      <div class="reveal">
+        <div class="kicker cy">Copilot plugin</div>
+        <h2>Agent <span class="grad-text">definitions</span></h2>
+        <p class="section-lead" style="margin-bottom:22px">
+          <code>copilot-plugin/</code> (<code>hal-dev-tools</code>) contains one agent per layer as Markdown files with front matter and rules for
+          the server library, the .NET client and the Angular client.
+        </p>
+        <div class="docs-links" style="margin-top:0">
+          <a href="https://github.com/wertzui/HAL/tree/main/copilot-plugin">copilot-plugin/</a>
+          <a href="https://github.com/wertzui/HAL/blob/main/copilot-plugin/plugin.json">plugin.json</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="agents col">
+          <div class="card agent"><span class="file">hal-backend</span><h4>Server</h4><p>Controllers, resources, links and HAL-Forms endpoints with <code>HAL.AspNetCore</code>.</p></div>
+          <div class="card agent"><span class="file">hal-client</span><h4>.NET client</h4><p>Services that navigate HAL resources and follow links with <code>HAL.Client.Net</code>.</p></div>
+          <div class="card agent"><span class="file">hal-frontend</span><h4>Angular</h4><p>Components, services and HAL-Forms-driven forms with <code>@wertzui/ngx-hal-client</code>.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= START ======================= -->
+<section id="start">
+  <div class="wrap">
+    <div class="kicker reveal">Quick start</div>
+    <h2 class="reveal">Installation and <span class="grad-text">registration</span></h2>
+    <p class="section-lead reveal">
+      Requirements: <code>net11.0</code> for the .NET packages, Angular 22 for the npm package. <code>HAL.Common</code> is a dependency of the other
+      packages; <code>HAL.AspNetCore.OData</code> adds OData list endpoints.
+    </p>
+
+    <div class="steps">
+      <div class="card reveal">
+        <h3>Server</h3>
+        <p><code>AddHAL()</code> registers the factories. <code>IHttpContextAccessor</code> is required.</p>
+        <div class="window"><div class="code" data-lang="sh"><script type="text/plain">dotnet add package HAL.AspNetCore
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddControllers().AddHAL();</script></div></div>
+      </div>
+      <div class="card reveal">
+        <h3>.NET client</h3>
+        <p>Registers <code>IHalClient</code>.</p>
+        <div class="window"><div class="code" data-lang="sh"><script type="text/plain">dotnet add package HAL.Client.Net
+
+builder.Services.AddHalClient();
+</script></div></div>
+      </div>
+      <div class="card reveal">
+        <h3>Angular client</h3>
+        <p>Installs the package and registers the providers.</p>
+        <div class="window"><div class="code" data-lang="sh"><script type="text/plain">npm install @wertzui/ngx-hal-client
+
+providers: [
+  provideHttpClient(),
+  provideHalClient(),
+]
+</script></div></div>
+      </div>
+    </div>
+
+    <div class="docs-links reveal">
+      <a href="https://github.com/wertzui/HAL#readme">README</a>
+      <a href="https://github.com/wertzui/HAL/tree/main/documentation">documentation/</a>
+      <a href="https://github.com/wertzui/HAL/tree/main/src/HAL">Source</a>
+      <a href="https://www.nuget.org/packages/HAL.Common/">HAL.Common</a>
+      <a href="https://www.nuget.org/packages/HAL.AspNetCore/">HAL.AspNetCore</a>
+      <a href="https://www.nuget.org/packages/HAL.AspNetCore.OData/">HAL.AspNetCore.OData</a>
+      <a href="https://www.nuget.org/packages/HAL.Client.Net/">HAL.Client.Net</a>
+      <a href="https://www.npmjs.com/package/@wertzui/ngx-hal-client">@wertzui/ngx-hal-client</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="links">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2>Links</h2>
+      <p>Released under the Unlicense.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/wertzui/HAL">Source</a>
+        <a class="btn" href="https://github.com/wertzui/HAL/issues">Issues</a>
+        <a class="btn" href="https://www.nuget.org/packages/HAL.AspNetCore/">NuGet</a>
+        <a class="btn" href="https://www.npmjs.com/package/@wertzui/ngx-hal-client">npm</a>
+        <a class="btn" href="https://wertzui.github.io/RESTworld/">RESTworld</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/HAL.svg" alt=""><span>H<b>A</b>L</span></a>
+    <span>Unlicense &middot; base library of <a href="https://wertzui.github.io/RESTworld/">RESTworld</a>.</span>
+    <div class="links">
+      <a href="https://github.com/wertzui/HAL">GitHub</a>
+      <a href="https://github.com/wertzui/HAL/tree/main/documentation">Documentation</a>
+      <a href="https://github.com/wertzui/HAL/tree/main/copilot-plugin">Copilot plugin</a>
+      <a href="https://wertzui.github.io/RESTworld/">RESTworld</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/sample-docs.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

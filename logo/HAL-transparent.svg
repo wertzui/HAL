@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="HAL">
+  <title>HAL</title>
+  <path d="M54,64 L70,53 H82 L98,64" stroke="#ff8a4c" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30,64 L46,75 H58 L74,64" stroke="#ffc15e" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30,16 L44,27 V101 L30,112 L16,101 V27 Z" stroke="#22c1e8" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30,64 L46,53 H58 L74,64" stroke="#ffc15e" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M98,16 L112,27 V101 L98,112 L84,101 V27 Z" stroke="#22c1e8" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M54,64 L70,75 H82 L98,64" stroke="#ff8a4c" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

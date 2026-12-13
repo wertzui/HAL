@@ -1,6 +1,10 @@
+<p align="center"><img src="logo/HAL-256.png" alt="HAL logo" width="96" /></p>
+
 # HAL
 
 A .NET 10 library for implementing the Hypertext Application Language (HAL) and HAL-Forms in web APIs and clients.
+
+Project page: https://wertzui.github.io/HAL/ (link explorer, example responses, code samples). HAL is the base library of [RESTworld](https://wertzui.github.io/RESTworld/).
 
 ## Purpose
 
@@ -33,8 +37,8 @@ This project provides:
  1. `HAL.Common` which contains the `Resource`, `Resource<T>`, `FormsResource`, `FormsResource<T>` and `Link` implementations and the converters needed for serialization with `System.Text.Json`.
  2. `HAL.AspNetCore` adds `IResourceFactory`, `IFormFactory` and `ILinkFactory` which can be used in your controllers to easily generate resources from your models. It also comes with a `HalControllerBase` class which can be used for all Controllers which return HAL.
  3. `HAL.AspNetCore.OData` adds `IODataResourceFactory` and `IODataFormFactory` which can be used in your controllers to easily generate list endpoints with paging from OData `$filter`, `$skip` and `$top` syntax.
- 4. `HAL.Client.Net` is a client library to consume HAL APIs in .NET applications. Call `services.AddHalClient()` to register `IHalClient`, or `services.AddHalClientFactoy(clientNames)` to register `IHalClientFactory` for named clients. ([Full documentation](docs/hal-client-net.md))
- 5. `HAL.Client.Angular` / `@wertzui/ngx-hal-client` is a client library to consume HAL APIs in Angular applications. Call `provideHalClient()` in your `app.config.ts` providers to register `HalClient` and `FormService`. ([Full documentation](docs/hal-client-angular.md))
+ 4. `HAL.Client.Net` is a client library to consume HAL APIs in .NET applications. Call `services.AddHalClient()` to register `IHalClient`, or `services.AddHalClientFactoy(clientNames)` to register `IHalClientFactory` for named clients. ([Full documentation](documentation/hal-client-net.md))
+ 5. `HAL.Client.Angular` / `@wertzui/ngx-hal-client` is a client library to consume HAL APIs in Angular applications. Call `provideHalClient()` in your `app.config.ts` providers to register `HalClient` and `FormService`. ([Full documentation](documentation/hal-client-angular.md))
 
 ## Installation
 
@@ -187,10 +191,10 @@ public class MyController : HalControllerBase
 
 | Guide | Description |
 |-------|-------------|
-| [HAL.AspNetCore](docs/hal-aspnetcore.md) | Full reference for the server-side library: resource factory, form factory, link factory, home endpoint, paging, HAL-Forms customization, and content negotiation. |
-| [HAL-Forms Generation](docs/hal-forms-generation.md) | Deep-dive into how HAL-Forms templates are generated from C# types: attribute reference, type mapping, and custom generation hooks. |
-| [HAL.Client.Net](docs/hal-client-net.md) | Full reference for the .NET client library: registration, HTTP methods, link navigation, response handling, and HAL-Forms. |
-| [HAL.Client.Angular](docs/hal-client-angular.md) | Full reference for the Angular client library: setup, `HalClient` API, `FormService`, `SignalFormService`, and date serialization. |
+| [HAL.AspNetCore](documentation/hal-aspnetcore.md) | Full reference for the server-side library: resource factory, form factory, link factory, home endpoint, paging, HAL-Forms customization, and content negotiation. |
+| [HAL-Forms Generation](documentation/hal-forms-generation.md) | Deep-dive into how HAL-Forms templates are generated from C# types: attribute reference, type mapping, and custom generation hooks. |
+| [HAL.Client.Net](documentation/hal-client-net.md) | Full reference for the .NET client library: registration, HTTP methods, link navigation, response handling, and HAL-Forms. |
+| [HAL.Client.Angular](documentation/hal-client-angular.md) | Full reference for the Angular client library: setup, `HalClient` API, `FormService`, `SignalFormService`, and date serialization. |
 
 ## When to use HAL
 

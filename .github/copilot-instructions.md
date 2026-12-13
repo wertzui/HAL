@@ -16,7 +16,7 @@ src/HAL/HAL.Client.Net/        # .NET client library (IHalClient, IHalClientFact
 src/HAL/HAL.Client.Angular/    # Angular client library (@wertzui/ngx-hal-client) - esproj
 src/HAL/HAL.Tests/             # Test project (MSTest + NSubstitute, 130 tests)
 build/                         # NuGet publish/clean scripts (not for CI)
-docs/                          # Detailed docs (hal-aspnetcore.md, hal-forms-generation.md, hal-client-*.md)
+documentation/                 # Detailed docs (hal-aspnetcore.md, hal-forms-generation.md, hal-client-*.md)
 ```
 
 ### Project Dependency Graph
